@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@source "../**/*.tsx";
+
+/* ===== THE PACK — DUAL THEME SYSTEM ===== */
+
+@theme {
+  --color-primary: #C2491D;
+  --color-primary-light: #D4663A;
+  --color-secondary: #E8A64C;
+  --color-accent: #2D6A4F;
+  --color-accent-secondary: #8B5CF6;
+  --color-background: #FBF5EE;
+  --color-surface: #F3E8D8;
+  --color-card: #FFFFFF;
+  --color-text: #2C1810;
+  --color-text-secondary: #5C3D2E;
+  --color-muted: #7A6054;
+  --color-border: #E5D5C3;
+  --color-input: #FFFFFF;
+
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-dm-sans);
+  --font-label: var(--font-source-sans);
+}
+
+/* ===== LIGHT MODE EXTRAS ===== */
+:root {
+  --gradient-primary: linear-gradient(135deg, #C2491D, #E8A64C);
+  --gradient-accent: linear-gradient(135deg, #2D6A4F, #4CAF50);
+  --gradient-hero: linear-gradient(180deg, #FBF5EE 0%, #F3E8D8 100%);
+  --shadow-card: 0 1px 3px rgba(44, 24, 16, 0.06), 0 1px 2px rgba(44, 24, 16, 0.04);
+  --shadow-card-hover: 0 10px 25px rgba(44, 24, 16, 0.1);
+  --shadow-xl: 0 16px 48px rgba(44, 24, 16, 0.16);
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #FF5E3A;
+    --color-primary-light: #FF7E5E;
+    --color-secondary: #FFB347;
+    --color-accent: #2D6A4F;
+    --color-accent-secondary: #8B5CF6;
+    --color-background: #151218;
+    --color-surface: #201C26;
+    --color-card: #2A2530;
+    --color-text: #F5F0EB;
+    --color-text-secondary: #C9BEB5;
+    --color-muted: #9B8FA4;
+    --color-border: #3A3442;
+    --color-input: #2A2530;
+    --gradient-primary: linear-gradient(135deg, #FF5E3A, #FFB347);
+    --gradient-accent: linear-gradient(135deg, #2D6A4F, #8B5CF6);
+    --gradient-hero: linear-gradient(180deg, #151218 0%, #201C26 100%);
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.15);
+    --shadow-card-hover: 0 10px 25px rgba(0,0,0,0.35);
+    --shadow-xl: 0 16px 48px rgba(0,0,0,0.5);
+  }
+}
+
+/* ===== BASE ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== CUSTOM UTILITIES ===== */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-bg {
+  background: var(--gradient-primary);
+}
+
+.gradient-accent-bg {
+  background: var(--gradient-accent);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-card-hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.shadow-hero {
+  box-shadow: var(--shadow-xl);
+}
+
+/* ===== PROSE (blog & legal) ===== */
+.prose {
+  max-width: 65ch;
+  line-height: 1.8;
+}
+
+.prose h2 {
+  font-family: var(--font-heading), serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-top: 2.5em;
+  margin-bottom: 0.75em;
+}
+
+.prose h3 {
+  font-family: var(--font-heading), serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+
+.prose p {
+  margin-bottom: 1.25em;
+  color: var(--color-text-secondary);
+}
+
+.prose ul, .prose ol {
+  margin-bottom: 1.25em;
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+  color: var(--color-text-secondary);
+}
+
+.prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ===== PHONE MOCKUP ===== */
+.phone-frame {
+  position: relative;
+  width: 260px;
+  height: 530px;
+  border-radius: 36px;
+  border: 3px solid var(--color-border);
+  background: var(--color-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 24px;
+  background: var(--color-border);
+  border-radius: 0 0 14px 14px;
+  z-index: 10;
+}
+
+/* ===== FOCUS & SELECTION ===== */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
